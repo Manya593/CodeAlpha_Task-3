@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ManyaShree C.S — Portfolio</title>
+  <meta name="description" content="Portfolio of ManyaShree C.S — BCA student, web developer. Projects, skills, internships, certifications and achievements." />
+  <style>
+    :root{
+      --bg:#071028;
+      --card:#081428;
+      --muted:#053a84;
+      --accent:#1993df;
+      --accent-2:#06b6d4;
+      --glass:rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      --max-w:1100px;
+      --glass-border: rgba(255,255,255,0.06);
+      --text:#03111f;
+      --text-dark:#071124;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg) 0%, #071b2a 100%);color:var(--text);overflow-x:hidden;scroll-behavior:smooth}
+    a{color:inherit}
+    .container{max-width:var(--max-w);margin:0 auto;padding:36px}
+    header{position:sticky;top:12px;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.4));backdrop-filter:blur(8px);padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:40}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text-dark)}
+    nav{display:flex;gap:10px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none;transition:all .18s}
+    nav a:hover{transform:translateY(-3px);color:#fff;background:var(--glass)}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;border:none;background:transparent;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--text-dark);font-weight:700}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center;margin:28px 0}
+    .intro{padding:28px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass-border);backdrop-filter:blur(6px)}
+    .eyebrow{color:var(--accent);font-weight:700;margin-bottom:8px}
+    h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0;font-size:1rem}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .profile{padding:18px;border-radius:14px;background:linear-gradient(180deg,#071a2a 0%, #061021 100%);border:1px solid rgba(255,255,255,0.03)}
+    .avatar{width:100%;height:220px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:700;color:var(--text-dark)}
+    .meta{margin-top:12px}
+    .meta h3{margin:8px 0 4px}
+    .meta .muted{color:var(--muted);font-size:0.95rem}
+    section{margin-top:28px}
+    .section-title{font-size:1.6rem;margin-bottom:18px;color:var(--accent)}
+    .three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .two-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(2,6,23,0.6)}
+    .skill{margin-bottom:12px}
+    .skill .label{display:flex;justify-content:space-between;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;margin-top:8px;overflow:hidden}
+    .bar > i{height:100%;display:block;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+    .project-card{display:flex;flex-direction:column;gap:8px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-size:0.8rem}
+    .achievement{display:flex;gap:12px;align-items:flex-start}
+    .ach-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px}
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:140px;resize:vertical}
+    footer{text-align:center;padding:22px;color:var(--muted)}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.two-grid{grid-template-columns:1fr}.three-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:none}
+    .project-thumbnail{height:120px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:var(--text-dark);font-weight:700}
+    .theme-toggle{display:flex;align-items:center;gap:8px}
+    .small-muted{color:var(--muted)}
+    /* prevent header covering anchored content */
+    section[id]{scroll-margin-top:110px}
+    /* small accessibility */
+    button{cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">MS</div>
+        <div>
+          <div style="font-weight:700">ManyaShree C.S</div>
+          <div style="font-size:12px;color:var(--muted)">BCA Student</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" href="C:\Users\likhi\OneDrive\Desktop\ManyaShree CS resume.jpg" target="_blank" rel="noopener">Download Resume</a>
+      </nav>
+
+      <div class="actions">
+        <div class="theme-toggle" title="Toggle theme">
+          <button class="btn" id="themeBtn" aria-pressed="false">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="intro reveal" id="intro">
+        <div class="eyebrow">Hi — I’m ManyaShree</div>
+        <h1>Web Developer &amp; Aspiring Software Engineer</h1>
+        <p class="lead">I build clean, responsive web apps and explore AI and cloud technologies. Currently pursuing a BCA (2023–2026) at Tumkur University, Vidyavahini First Grade College. I enjoy turning ideas into working code and learning new tools every week.</p>
+
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:0.95rem">Location: Tumkur, Karnataka · Languages: Kannada, English</div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="https://github.com/Manya593" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/manya-shree-c-s-482434338" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="profile reveal" id="profile" aria-labelledby="profile-heading">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div class="meta">
+          <h3 id="profile-heading">ManyaShree C.S.</h3>
+          <div class="muted">BCA Student • Web Developer</div>
+          <div style="margin-top:10px" class="small-muted">manyacs@gmail.com | +91 93534 88157</div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <div class="btn" role="button" aria-label="Open to internships">Open to Internships</div>
+            <div class="btn" role="button" aria-label="Remote friendly">Remote Friendly</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">About</h2>
+      <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1" class="card">
+          <h3>About Me</h3>
+          <p class="small-muted">I am a detail-oriented Computer Science undergraduate (BCA) focused on web development, AI fundamentals and cloud basics. I create responsive UI, explore backend ideas, and continuously improve by completing courses and building projects.</p>
+          <ul style="margin-top:12px" class="small-muted">
+            <li>Pursuing BCA,  (2023–2026)</li>
+            <li>Skills: HTML, CSS, JavaScript, Python, C, C++, GitHub, Canva</li>
+            <li>Certificates: AWS Cloud Foundations, Digital 101, Big Data & AI, Cybersecurity</li>
+          </ul>
+        </div>
+
+        <div style="width:320px" class="card" aria-hidden="true">
+          <h3>Quick Facts</h3>
+          <div class="small-muted">Location: Tumkur, Karnataka</div>
+          <div style="margin-top:8px" class="small-muted">Languages: Kannada, English</div>
+          <div style="margin-top:8px" class="small-muted">Contact: manyacs@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Skills</h2>
+      <div class="three-grid">
+        <div class="card">
+          <h3>Technical Skills</h3>
+          <div class="skill"><div class="label">HTML &amp; CSS <span class="small-muted">90%</span></div><div class="bar"><i data-width="90%"></i></div></div>
+          <div class="skill"><div class="label">JavaScript <span class="small-muted">80%</span></div><div class="bar"><i data-width="80%"></i></div></div>
+          <div class="skill"><div class="label">Python <span class="small-muted">70%</span></div><div class="bar"><i data-width="70%"></i></div></div>
+          <div class="skill"><div class="label">C / C++ <span class="small-muted">75%</span></div><div class="bar"><i data-width="75%"></i></div></div>
+          <div class="skill"><div class="label">Git &amp; GitHub <span class="small-muted">75%</span></div><div class="bar"><i data-width="75%"></i></div></div>
+        </div>
+
+        <div class="card">
+          <h3>Tools</h3>
+          <ul class="small-muted">
+            <li>Canva — Design & Visuals</li>
+            <li>VS Code — Development</li>
+            <li>GitHub — Version control (https://github.com/Manya593)</li>
+            <li>Chrome DevTools</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Professional</h3>
+          <div class="small-muted">Communication, Teamwork, Time Management, Rapid Learning</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="reveal">
+      <h2 class="section-title">Certifications</h2>
+      <div class="two-grid">
+        <div class="card">
+          <h3>2024 Certifications</h3>
+          <ul class="small-muted">
+            <li>AWS Cloud Foundations — Scaler</li>
+            <li>Digital 101 — NASSCOM</li>
+            <li>Big Data and Analytics — Simplilearn</li>
+            <li>Introduction to Artificial Intelligence — Simplilearn</li>
+            <li>Cybersecurity Essentials — Simplilearn</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Resume & Links</h3>
+          <p class="small-muted">Download resume, view GitHub and LinkedIn profiles for projects and endorsements.</p>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="https://github.com/Manya593" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/manya-shree-c-s-482434338" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn primary" href="C:\Users\likhi\OneDrive\Desktop\ManyaShree CS resume.jpg" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Projects</h2>
+      <div class="two-grid">
+        <div class="card project-card" tabindex="0">
+          <div class="project-thumbnail" aria-hidden="true">Portfolio</div>
+          <h3>Responsive Portfolio Website</h3>
+          <p class="small-muted">Built single-file responsive portfolio with smooth animations, contact form and deploy-ready structure.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+
+        <div class="card project-card" tabindex="0">
+          <div class="project-thumbnail" aria-hidden="true">Calc</div>
+          <h3>Smart Calculator</h3>
+          <p class="small-muted">Modern calculator with scientific functions, keyboard support, real-time preview and theme toggle.</p>
+          <div class="tags"><span class="tag">JS</span><span class="tag">UI</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <h2 class="section-title">Achievements</h2>
+      <div class="card">
+        <div class="achievement"><div class="ach-dot" aria-hidden="true"></div><div><strong>5+ Professional Certifications (2024)</strong><div class="small-muted">Completed multiple industry certifications in Cloud, AI, Big Data and Cybersecurity in 2024 to strengthen technical foundation.</div></div></div>
+        <div style="height:12px"></div>
+        <div class="achievement"><div class="ach-dot" aria-hidden="true"></div><div><strong>Built 2+ Production-ready Web Projects</strong><div class="small-muted">Projects include a responsive portfolio and a modern calculator app with advanced features.</div></div></div>
+        <div style="height:12px"></div>
+        <div class="achievement"><div class="ach-dot" aria-hidden="true"></div><div><strong>Active Learner &amp; Up-skill</strong><div class="small-muted">Consistently learning new technologies and preparing for industry internships to gain practical experience.</div></div></div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIPS -->
+    <section id="internships" class="reveal">
+      <h2 class="section-title">Internship Experience</h2>
+      <div class="card">
+        
+  
+  
+  <div class="card internship">
+    <h3>Accenture-Software Development Internship</h3>
+    <ul>
+      <li>Gained hands-on experience with <strong>software development workflows</strong>.</li>
+      <li>Worked on <strong>simulated enterprise projects</strong> via Forage.</li>
+      <li>Developed understanding of <strong>coding best practices</strong> and project execution.</li>
+    </ul>
+  </div>
+
+  <div class="card internship">
+    <h3>Deloitte-Cybersecurity Internship</h3>
+    <ul>
+      <li>Explored <strong>cybersecurity fundamentals</strong> and <strong>risk mitigation strategies</strong>.</li>
+      <li>Learned to handle <strong>data protection challenges</strong> in a corporate context.</li>
+      <li>Gained practical insights through <strong>industry-relevant exercises</strong> on Forage.</li>
+    </ul>
+  </div>
+
+  <div class="card internship">
+    <h3>CodeAlpha – Frontend Developer Internship</h3>
+    <ul>
+      <li>Built <strong>responsive and interactive web applications</strong> using HTML, CSS, and JavaScript.</li>
+      <li>Applied <strong>UI/UX design principles</strong> and modern web development techniques.</li>
+      <li>Completed <strong>hands-on projects</strong> guided by expert mentors.</li>
+    </ul>
+  </div>
+
+</div>
+</section>
+      
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Get in touch</h3>
+          <p class="small-muted">Email me for collaborations, internships or project work.</p>
+          <p style="margin-top:10px">Email: <a href="mailto:manyacs@gmail.com" style="color:var(--accent)">manyacs@gmail.com</a></p>
+          <p>Phone: +91 93534 88157</p>
+          <p>Location: Tumkur, Karnataka</p>
+        </div>
+
+        <div class="card">
+          <h3>Message</h3>
+          <form id="contactForm" onsubmit="sendMail(event)" novalidate>
+            <label class="small-muted" for="cname" style="display:none">Name</label>
+            <input id="cname" name="cname" placeholder="Your name" required />
+            <label class="small-muted" for="cemail" style="display:none">Email</label>
+            <input id="cemail" name="cemail" type="email" placeholder="Your email" required style="margin-top:10px" />
+            <label class="small-muted" for="cmsg" style="display:none">Message</label>
+            <textarea id="cmsg" name="cmsg" placeholder="Message" required style="margin-top:10px"></textarea>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn primary" type="submit">Send</button>
+              <button class="btn" type="button" onclick="window.location.href='mailto:manyacs@gmail.com'">Email</button>
+            </div>
+            <div id="sentNote" class="small-muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <p>© 2025 ManyaShree C.S • Built with ❤️ • <span class="small-muted">BCA Student, Web Developer</span></p>
+    </footer>
+  </div>
+
+  <script>
+    // Reveal on scroll (single observer) and unobserve once shown
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Animate each .bar > i when its .bar becomes visible
+    const barObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          const i = bar.querySelector('i[data-width]');
+          if (i) i.style.width = i.getAttribute('data-width');
+          obs.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('.bar').forEach(bar => barObserver.observe(bar));
+
+    // Theme toggle: set a few CSS variables for light mode
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('portfolio_theme');
+
+    function setLightTheme() {
+      document.documentElement.style.setProperty('--bg', '#f8fafc');
+      document.documentElement.style.setProperty('--text', '#071124');
+      document.documentElement.style.setProperty('--muted', '#546e7a');
+      document.documentElement.style.setProperty('--card', '#ffffff');
+      document.documentElement.style.setProperty('--glass-border', 'rgba(2,6,23,0.06)');
+      themeBtn.textContent = '🌞';
+      themeBtn.setAttribute('aria-pressed', 'true');
+    }
+    function setDarkTheme() {
+      document.documentElement.style.setProperty('--bg', '#071028');
+      document.documentElement.style.setProperty('--text', '#e6eef6');
+      document.documentElement.style.setProperty('--muted', '#94a3b8');
+      document.documentElement.style.setProperty('--card', '#081428');
+      document.documentElement.style.setProperty('--glass-border', 'rgba(255,255,255,0.06)');
+      themeBtn.textContent = '🌙';
+      themeBtn.setAttribute('aria-pressed', 'false');
+    }
+
+    // initialize theme
+    if (savedTheme === 'light') setLightTheme(); else setDarkTheme();
+
+    themeBtn.addEventListener('click', () => {
+      if (localStorage.getItem('portfolio_theme') === 'light') {
+        localStorage.removeItem('portfolio_theme');
+        setDarkTheme();
+      } else {
+        localStorage.setItem('portfolio_theme', 'light');
+        setLightTheme();
+      }
+    });
+
+    // Contact -> open mail client with pre-filled fields (no backend)
+    function sendMail(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const msg = document.getElementById('cmsg').value.trim();
+      const note = document.getElementById('sentNote');
+
+      if (!name || !email || !msg) {
+        note.textContent = 'Please fill all fields.';
+        return;
+      }
+
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+      // open mail client
+      window.location.href = `mailto:manyacs@gmail.com?subject=${subject}&body=${body}`;
+      note.textContent = 'Opening mail client...';
+    }
+
+    // Improve keyboard focus: allow enter on project cards to focus (optional)
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') card.click();
+      });
+    });
+  </script>
+</body>
+</html>
